@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhilash P A – Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Abhilash P A, a computer science and design student in Bangalore. Browse projects such as VeriVox, a deepfake audio detector with explainable AI, and a hand-gesture virtual mouse, plus skills, certificates and contact links. Light, minimal developer portfolio with a waveform hero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F8FA;--surface:#FFFFFF;--ink:#14171F;--muted:#586070;--rule:#E1E5EC;--accent:#2548D8;--accent-soft:#E8EDFD;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#12141A;--surface:#1A1D26;--ink:#EEF0F5;--muted:#A0A8B8;--rule:#2A2F3B;--accent:#8FA6FF;--accent-soft:#222A4A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#12141A;--surface:#1A1D26;--ink:#EEF0F5;--muted:#A0A8B8;--rule:#2A2F3B;--accent:#8FA6FF;--accent-soft:#222A4A;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted);transition:color .15s}
+nav a:hover{color:var(--ink)}
+.hero{padding:96px 0 72px}
+h1{font-size:clamp(3rem,10vw,7rem);line-height:.95;letter-spacing:-.045em;font-weight:800;margin:0 0 28px}
+.lead{font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.45;max-width:30em;margin:0 0 34px;color:var(--muted)}
+.lead strong{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink);transition:background .15s,color .15s,border-color .15s}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.wave{margin-top:64px}
+.bars{display:flex;align-items:center;gap:3px;height:96px}
+.bars i{flex:1;min-width:2px;background:var(--rule);border-radius:2px;transition:background .2s}
+.bars i.flag{background:var(--accent)}
+.bars:hover i{background:color-mix(in srgb,var(--ink) 25%,var(--rule))}
+.bars:hover i.flag{background:var(--accent)}
+.wave p{margin:12px 0 0;font-size:14px;color:var(--muted);max-width:44em}
+section{padding:72px 0;border-top:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:200px 1fr;gap:40px}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:0;font-weight:800}
+.about p{margin:0 0 18px;max-width:38em}
+.facts{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:28px;transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--accent) 55%,transparent)}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.015em}
+.status{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:16px;max-width:42em}
+.tags{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13.5px;padding:3px 11px;border:1px solid var(--rule);border-radius:999px}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+.note a{color:var(--accent);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 40px}
+.skills h3{margin:0 0 12px;font-size:1rem}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{padding:5px 13px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;font-size:15px;transition:border-color .15s,color .15s}
+.skills li:hover{border-color:var(--accent);color:var(--accent)}
+.certs{grid-column:1/-1}
+.certs ul{display:block;columns:2;column-gap:40px}
+.certs li{display:block;background:none;border:0;padding:4px 0;border-radius:0;font-size:15px;break-inside:avoid}
+.certs li:hover{color:inherit}
+.contact h2{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.035em;margin-bottom:12px}
+.contact p{margin:0 0 32px;color:var(--muted);max-width:30em}
+.links{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:18px 4px;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600;transition:padding .2s,color .2s}
+.links a span{font-weight:400;color:var(--muted);overflow-wrap:anywhere;text-align:right}
+.links a:hover{color:var(--accent);padding-left:14px}
+footer{padding:28px 0 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:760px){
+  .split{grid-template-columns:1fr;gap:20px}
+  .grid,.skills{grid-template-columns:1fr}
+  .certs ul{columns:1}
+  .hero{padding:64px 0 48px}
+  nav{gap:14px;font-size:14px}
+  .bars{height:72px;gap:2px}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Abhilash P A</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <h1>Abhilash<br>P A</h1>
+    <p class="lead">Computer Science &amp; Design student in Bangalore. I build AI systems with <strong>interfaces that show their reasoning</strong>, from gesture control to deepfake audio detection.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn ghost" href="mailto:abhilash4767@gmail.com">Email me</a>
+    </div>
+    <div class="wave" aria-hidden="true">
+      <div class="bars" id="bars"></div>
+      <p>An audio waveform with one flagged segment, the kind of explanation VeriVox is built to show.</p>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap split">
+    <h2>About me</h2>
+    <div class="about">
+      <p>I’m a fourth-year B.E. student in Computer Science &amp; Design at BGS College of Engineering and Technology (VTU). I like the point where a model meets a person: the part where someone has to understand, trust or simply use what the code produces.</p>
+      <p>I write in Python, C/C++ and Java, build web pages with HTML and CSS, and design interfaces in Figma. Outside coursework I’ve earned certifications in AI, cyber security and networking.</p>
+      <ul class="facts">
+        <li><b>Studying</b> B.E. CS &amp; Design, VTU, 2023–2027, CGPA 6.65</li>
+        <li><b>Based in</b> Bangalore, India</li>
+        <li><b>Languages</b> English (fluent), Kannada, Telugu</li>
+        <li><b>Away from the screen</b> Music, photography, video and photo editing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap split">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card wide">
+        <span class="status">In progress</span>
+        <h3>VeriVox: Deepfake Audio Detection</h3>
+        <p>An agentic AI framework that detects deepfake audio by combining a dual-stream CNN with Wav2Vec2 feature extraction. SHAP visualizations highlight the manipulated segments of a clip and explain why the model made its decision.</p>
+        <ul class="tags"><li>React</li><li>Vite</li><li>FastAPI</li><li>PyTorch</li><li>Wav2Vec2</li><li>Librosa</li><li>SHAP</li></ul>
+        <div class="note"><a href="https://github.com/Abhilash4767/verivox-project" target="_blank" rel="noopener">View the repository on GitHub</a></div>
+      </article>
+      <article class="card wide">
+        <h3>Virtual Mouse with Dual Hand Gesture Control</h3>
+        <p>Control the cursor with your hands through a webcam. Dual-hand gestures handle movement, clicking, dragging and scrolling, with hand landmarks mapped to screen coordinates for accurate, touchless input.</p>
+        <ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap split">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><ul><li>Python</li><li>C/C++</li><li>Java</li><li>SQL</li><li>HTML</li><li>CSS</li></ul></div>
+      <div><h3>AI and machine learning</h3><ul><li>PyTorch</li><li>OpenCV</li><li>MediaPipe</li><li>Librosa</li><li>SHAP</li></ul></div>
+      <div><h3>Web</h3><ul><li>React</li><li>Vite</li><li>FastAPI</li></ul></div>
+      <div><h3>Tools and design</h3><ul><li>Figma</li><li>Git &amp; GitHub</li><li>Visual Studio</li></ul></div>
+      <div class="certs"><h3>Certificates</h3>
+        <ul>
+          <li>Artificial Intelligence Fundamentals, IBM</li>
+          <li>Artificial Intelligence Using Python, Udemy</li>
+          <li>Cyber Security Fundamentals, Infosys Springboard</li>
+          <li>Switching, Routing, and Wireless Essentials, CCNA</li>
+          <li>Enterprise Networks, Security, and Automation, CCNA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let’s build something.</h2>
+    <p>I’m open to internships and collaborations in AI, security and interface design. Email is the fastest way to reach me.</p>
+    <ul class="links">
+      <li><a href="mailto:abhilash4767@gmail.com">Email <span>abhilash4767@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/abhilashpa2005" target="_blank" rel="noopener">LinkedIn <span>linkedin.com/in/abhilashpa2005</span></a></li>
+      <li><a href="https://github.com/Abhilash4767" target="_blank" rel="noopener">GitHub <span>github.com/Abhilash4767</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Abhilash P A. Bangalore, India.</div></footer>
+
+<script>
+(function(){
+  var el=document.getElementById('bars'),n=88,html='';
+  for(var i=0;i<n;i++){
+    var env=Math.sin(i/n*Math.PI*3.2)*.35+.55;
+    var h=Math.max(8,Math.round(100*env*(.35+.65*Math.abs(Math.sin(i*1.7)*Math.cos(i*.53)))));
+    var flag=i>=52&&i<=66;
+    html+='<i class="'+(flag?'flag':'')+'" style="height:'+h+'%"></i>';
+  }
+  el.innerHTML=html;
+})();
+</script>
+</body>
+</html>
