@@ -12,6 +12,7 @@ const FILTER_OPTIONS: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All projects' },
   { id: 'ai-security', label: 'AI & Security' },
   { id: 'computer-vision', label: 'Computer Vision' },
+  { id: 'full-stack', label: 'Full-Stack Web' },
 ];
 
 function VeriVoxDiagram() {
@@ -151,6 +152,64 @@ function GestureLandmarkDiagram() {
   );
 }
 
+function CampusHireDiagram() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-black/10 bg-[#F7F8FC] p-5 md:p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(14,124,123,0.22),transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-10 flex items-center justify-between text-xs text-[#4D5566]">
+        <span className="font-semibold text-[#0E1118]">Placement Pipeline</span>
+        <span className="font-mono font-medium text-[#0E7C7B]">Workers + D1 / FastAPI</span>
+      </div>
+      <div className="relative z-10 mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {[
+          { step: '01', name: 'Drive & Eligibility', sub: 'CGPA, branch & backlogs', accent: 'text-[#0E7C7B]' },
+          { step: '02', name: 'Applications', sub: 'Resumes & bulk shortlist', accent: 'text-[#0E7490]' },
+          { step: '03', name: 'Interviews', sub: 'Rounds, panels & links', accent: 'text-[#6D28D9]' },
+          { step: '04', name: 'Live Analytics', sub: 'Chart.js & CSV reports', accent: 'text-[#D9480F]' },
+        ].map((node, index) => (
+          <div
+            key={node.step}
+            className={[
+              'rounded-lg border p-3.5 transition-colors',
+              index === 0
+                ? 'border-[#0E7C7B]/40 bg-[#E3F2F1]/70 shadow-[0_8px_22px_-12px_rgba(14,124,123,0.35)]'
+                : 'border-black/10 bg-white',
+            ].join(' ')}
+          >
+            <div className={`font-mono text-[11px] font-medium tabular-nums ${node.accent}`}>
+              {node.step}
+            </div>
+            <div className="mt-1.5 font-display text-sm font-bold text-[#0E1118]">
+              {node.name}
+            </div>
+            <div className="mt-0.5 text-xs text-[#4D5566]">{node.sub}</div>
+          </div>
+        ))}
+      </div>
+      <div className="relative z-10 mt-5 grid grid-cols-4 gap-2 text-center">
+        {[
+          { label: 'Applied', w: '100%', color: 'bg-[#5B7C99]' },
+          { label: 'Shortlist', w: '72%', color: 'bg-[#E0A526]' },
+          { label: 'Interview', w: '48%', color: 'bg-[#0284C7]' },
+          { label: 'Selected', w: '32%', color: 'bg-[#0E7C7B]' },
+        ].map((stage) => (
+          <div key={stage.label} className="rounded-md border border-black/8 bg-white px-2 py-2">
+            <div className="mx-auto h-1.5 w-full overflow-hidden rounded-full bg-[#ECEFF6]">
+              <div className={`h-full rounded-full ${stage.color}`} style={{ width: stage.w }} />
+            </div>
+            <div className="mt-1.5 font-mono text-[10px] font-medium text-[#4D5566]">
+              {stage.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -178,7 +237,7 @@ export function ProjectsSection() {
           <div
             role="tablist"
             aria-label="Filter projects by domain"
-            className="inline-flex w-fit items-center gap-1 rounded-lg border border-black/10 bg-[#ECEFF6] p-1"
+            className="inline-flex w-fit flex-wrap items-center gap-1 rounded-lg border border-black/10 bg-[#ECEFF6] p-1"
           >
             {FILTER_OPTIONS.map((option) => {
               const isSelected = activeFilter === option.id;
@@ -214,7 +273,15 @@ export function ProjectsSection() {
                     {project.index}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span className={project.id === 'verivox' ? 'font-semibold text-[#C8102E]' : 'font-semibold text-[#0E7490]'}>
+                  <span
+                    className={
+                      project.id === 'verivox'
+                        ? 'font-semibold text-[#C8102E]'
+                        : project.id === 'campushire'
+                          ? 'font-semibold text-[#0E7C7B]'
+                          : 'font-semibold text-[#0E7490]'
+                    }
+                  >
                     {project.categoryLabel}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -276,7 +343,13 @@ export function ProjectsSection() {
               </div>
 
               <div className="lg:col-span-6">
-                {project.id === 'verivox' ? <VeriVoxDiagram /> : <GestureLandmarkDiagram />}
+                {project.id === 'verivox' ? (
+                  <VeriVoxDiagram />
+                ) : project.id === 'virtual-mouse' ? (
+                  <GestureLandmarkDiagram />
+                ) : (
+                  <CampusHireDiagram />
+                )}
               </div>
             </article>
           ))}

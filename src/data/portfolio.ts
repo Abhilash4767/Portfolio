@@ -1,4 +1,4 @@
-export type ProjectCategory = 'all' | 'ai-security' | 'computer-vision';
+export type ProjectCategory = 'all' | 'ai-security' | 'computer-vision' | 'full-stack';
 
 export interface ProjectItem {
   id: string;
@@ -66,9 +66,9 @@ export const PROFILE = {
 
 export const HERO_METRICS: HeroMetric[] = [
   {
-    value: '02',
-    label: 'Featured AI Systems',
-    detail: 'VeriVox & Virtual Mouse',
+    value: '03',
+    label: 'Featured Projects',
+    detail: 'VeriVox, Mouse & CampusHire',
   },
   {
     value: '05',
@@ -141,6 +141,34 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tech: ['Python', 'OpenCV', 'MediaPipe'],
     githubUrl: 'https://github.com/Abhilash4767/virtual-mouse',
+  },
+  {
+    id: 'campushire',
+    index: '03',
+    title: 'CampusHire: Campus Placement Portal',
+    shortTitle: 'CampusHire',
+    category: 'full-stack',
+    categoryLabel: 'Full-Stack Web',
+    status: 'Live',
+    year: '2026',
+    summary:
+      'A full-stack campus placement management platform for students and Training & Placement cells. Streamlines drive discovery with automated eligibility checks, resume management, interview scheduling, live notices, analytics, and CSV reporting.',
+    problem:
+      'Managing campus drives across spreadsheets and chat groups causes missed deadlines, manual eligibility filtering, and opaque application tracking. CampusHire unifies the entire recruitment pipeline in one role-based web portal.',
+    architecture: [
+      'React + Vite + Tailwind Role-Based SPA',
+      'Automated CGPA, Branch & Backlog Engine',
+      'Cloudflare Worker + FastAPI REST Parity',
+      'D1 SQLite Data, Resumes & Live Analytics',
+    ],
+    highlights: [
+      'Supports full admin CRUD, bulk shortlisting, status timelines, interview scheduling, notices, and CSV exports.',
+      'Provides students with eligibility checklists, saved drives, cover notes, authenticated resume uploads, and live notifications.',
+      'Runs on Cloudflare Workers + D1 SQLite in production with 100% API parity against a local Python FastAPI + SQLite backend.',
+    ],
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Chart.js', 'FastAPI', 'Cloudflare Workers', 'D1 SQLite'],
+    githubUrl: 'https://github.com/Abhilash4767/campus-hire',
+    liveUrl: 'https://campus-hire.abhilash4767.workers.dev',
   },
 ];
 

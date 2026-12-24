@@ -14,11 +14,12 @@ Personal portfolio of **Abhilash P A**, a Computer Science & Design student at B
 | --- | --- | --- | --- |
 | **VeriVox: Deepfake Audio Detection** | AI & Security | React, Vite, FastAPI, PyTorch, Wav2Vec2, Librosa, SHAP | [Live Demo](https://abhilash4767-verivox-project.abhilash4767.workers.dev/) · [Source](https://github.com/Abhilash4767/verivox-project) |
 | **Virtual Mouse with Dual Hand Gesture Control** | Computer Vision | Python, OpenCV, MediaPipe | [Source](https://github.com/Abhilash4767/virtual-mouse) |
+| **CampusHire: Campus Placement Portal** | Full-Stack Web | React, Vite, Tailwind CSS, Chart.js, FastAPI, Cloudflare Workers, D1 SQLite | [Live Demo](https://campus-hire.abhilash4767.workers.dev) · [Source](https://github.com/Abhilash4767/campus-hire) |
 
 ## Key Features
 
 - **Interactive Waveform Explorer** — Scrub and click acoustic segments to preview how segment-level SHAP attribution communicates synthetic audio cues.
-- **Filterable Projects & Case-Study Modals** — Filter work by domain (`AI & Security`, `Computer Vision`) and inspect problem statements, architecture steps, and highlights.
+- **Filterable Projects & Case-Study Modals** — Filter work by domain (`AI & Security`, `Computer Vision`, `Full-Stack Web`) and inspect problem statements, architecture steps, and highlights.
 - **Skills & Certifications Directory** — Category-filtered overview across languages, AI/ML, web engineering, design tools, and certifications (IBM, Udemy, Infosys Springboard, CCNA).
 - **Client-Side Contact Flow** — Validated inquiry form that drafts a pre-filled `mailto:` email, plus one-click email copying.
 - **SEO & Performance Ready** — Configured with canonical URL, `robots.txt`, `sitemap.xml`, Open Graph / Twitter Card image (`og-image.jpg`), web app manifest, brand icons, JSON-LD structured data (`WebSite`, `Person`, `ProfilePage`), optimized WebP hero portrait, and Cloudflare Pages security/caching headers (`_headers`).
