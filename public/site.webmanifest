@@ -1,0 +1,26 @@
+{
+  "name": "Abhilash P A — Portfolio",
+  "short_name": "Abhilash",
+  "description": "Personal portfolio of Abhilash P A, a Computer Science & Design student in Bangalore building explainable AI systems, deepfake audio detection, and computer vision interfaces.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FC",
+  "theme_color": "#C8102E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

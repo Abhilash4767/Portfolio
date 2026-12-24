@@ -1,0 +1,205 @@
+export type ProjectCategory = 'all' | 'ai-security' | 'computer-vision';
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  shortTitle: string;
+  category: Exclude<ProjectCategory, 'all'>;
+  categoryLabel: string;
+  status?: string;
+  year: string;
+  summary: string;
+  problem: string;
+  architecture: string[];
+  highlights: string[];
+  tech: string[];
+  githubUrl: string;
+  liveUrl?: string;
+}
+
+export type SkillCategory = 'all' | 'languages' | 'ai-ml' | 'web' | 'tools';
+
+export interface SkillGroup {
+  id: Exclude<SkillCategory, 'all'>;
+  label: string;
+  description: string;
+  items: string[];
+}
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  domain: string;
+}
+
+export interface HeroMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export const PROFILE = {
+  name: 'Abhilash P A',
+  role: 'Computer Science & Design Student',
+  location: 'Bangalore, India',
+  institution: 'BGS College of Engineering and Technology (VTU)',
+  degree: 'B.E. Computer Science & Design',
+  timeline: '2023–2027',
+  cgpa: '6.65',
+  email: 'abhilash4767@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/abhilashpa2005',
+  linkedinDisplay: 'linkedin.com/in/abhilashpa2005',
+  github: 'https://github.com/Abhilash4767',
+  githubDisplay: 'github.com/Abhilash4767',
+  portraitSrc: '/assets/portrait-abhi.webp',
+  portraitAlt: 'Portrait of Abhilash P A wearing a deep maroon three-piece suit over a white shirt',
+  languages: 'English (fluent), Kannada, Telugu',
+  interests: 'Music, photography, video and photo editing',
+  availability: 'Open to internships and collaborations in AI, security, and interface design.',
+  aboutParagraphs: [
+    'I am a fourth-year B.E. student in Computer Science & Design at BGS College of Engineering and Technology (VTU). I focus on the seam where a machine learning model meets a human operator—building interfaces where people can understand, question, and trust what the software produces.',
+    'I write in Python, C/C++, and Java, build responsive web frontends and APIs with React, Vite, and FastAPI, and prototype layouts in Figma. Beyond coursework, I have earned certifications spanning artificial intelligence, cyber security, and enterprise networking.',
+  ],
+};
+
+export const HERO_METRICS: HeroMetric[] = [
+  {
+    value: '02',
+    label: 'Featured AI Systems',
+    detail: 'VeriVox & Virtual Mouse',
+  },
+  {
+    value: '05',
+    label: 'Certifications',
+    detail: 'IBM, Infosys, CCNA & Udemy',
+  },
+  {
+    value: '04',
+    label: 'Core Disciplines',
+    detail: 'AI/ML, Security, Web & Design',
+  },
+  {
+    value: '2027',
+    label: 'Graduation Target',
+    detail: 'B.E. CS & Design, VTU',
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'verivox',
+    index: '01',
+    title: 'VeriVox: Deepfake Audio Detection',
+    shortTitle: 'VeriVox',
+    category: 'ai-security',
+    categoryLabel: 'AI & Security',
+    status: 'In progress',
+    year: '2026',
+    summary:
+      'An agentic AI framework that detects deepfake audio by combining a dual-stream CNN with Wav2Vec2 feature extraction. SHAP visualizations highlight manipulated segments of a clip and explain why the model made its decision.',
+    problem:
+      'Binary deepfake classifiers return a bare probability without telling analysts which seconds sound synthetic or why. VeriVox closes that gap by pairing detection models with interpretable visual evidence.',
+    architecture: [
+      'Audio Upload & Librosa Preprocessing',
+      'Dual-Stream CNN + Wav2Vec2 Feature Extraction',
+      'Agentic Classification Pipeline',
+      'SHAP Segment Attribution UI',
+    ],
+    highlights: [
+      'Combines raw acoustic representations with self-supervised Wav2Vec2 embeddings.',
+      'Renders SHAP-driven segment explanations directly beside waveform timelines.',
+      'Delivered as a full-stack React, Vite, and FastAPI web application.',
+    ],
+    tech: ['React', 'Vite', 'FastAPI', 'PyTorch', 'Wav2Vec2', 'Librosa', 'SHAP'],
+    githubUrl: 'https://github.com/Abhilash4767/verivox-project',
+    liveUrl: 'https://abhilash4767-verivox-project.abhilash4767.workers.dev/',
+  },
+  {
+    id: 'virtual-mouse',
+    index: '02',
+    title: 'Virtual Mouse with Dual Hand Gesture Control',
+    shortTitle: 'Virtual Mouse',
+    category: 'computer-vision',
+    categoryLabel: 'Computer Vision',
+    year: '2025',
+    summary:
+      'Control the desktop cursor through a standard webcam without touching hardware. Dual-hand gestures drive pointer movement, clicking, dragging, and scrolling with real-time landmark mapping.',
+    problem:
+      'Single-hand webcam controllers often confuse cursor translation with click gestures. Splitting responsibilities across dual-hand landmarks enables steadier, more deliberate touchless interaction.',
+    architecture: [
+      'Webcam Frame Capture (OpenCV)',
+      'MediaPipe Dual-Hand Landmark Tracking',
+      'Gesture State Classification',
+      'Screen Coordinate Mapping & Cursor Control',
+    ],
+    highlights: [
+      'Tracks dual-hand landmarks in real time using OpenCV and MediaPipe.',
+      'Separates pointer motion, clicking, dragging, and scrolling into distinct gestures.',
+      'Maps camera frame coordinates smoothly to desktop display bounds.',
+    ],
+    tech: ['Python', 'OpenCV', 'MediaPipe'],
+    githubUrl: 'https://github.com/Abhilash4767/virtual-mouse',
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: 'languages',
+    label: 'Languages',
+    description: 'Core programming, querying, and markup foundations.',
+    items: ['Python', 'C/C++', 'Java', 'SQL', 'HTML', 'CSS'],
+  },
+  {
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    description: 'Deep learning, computer vision, audio analysis, and explainability.',
+    items: ['PyTorch', 'OpenCV', 'MediaPipe', 'Librosa', 'SHAP'],
+  },
+  {
+    id: 'web',
+    label: 'Web Engineering',
+    description: 'Modern frontend interfaces and Python API backends.',
+    items: ['React', 'Vite', 'FastAPI'],
+  },
+  {
+    id: 'tools',
+    label: 'Tools & Design',
+    description: 'Interface prototyping, version control, and development environments.',
+    items: ['Figma', 'Git & GitHub', 'Visual Studio'],
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'ibm-ai',
+    title: 'Artificial Intelligence Fundamentals',
+    issuer: 'IBM',
+    domain: 'AI & ML',
+  },
+  {
+    id: 'udemy-ai-python',
+    title: 'Artificial Intelligence Using Python',
+    issuer: 'Udemy',
+    domain: 'AI & ML',
+  },
+  {
+    id: 'infosys-cyber',
+    title: 'Cyber Security Fundamentals',
+    issuer: 'Infosys Springboard',
+    domain: 'Security',
+  },
+  {
+    id: 'ccna-srwe',
+    title: 'Switching, Routing, and Wireless Essentials',
+    issuer: 'CCNA',
+    domain: 'Networking',
+  },
+  {
+    id: 'ccna-ensa',
+    title: 'Enterprise Networks, Security, and Automation',
+    issuer: 'CCNA',
+    domain: 'Security & Networking',
+  },
+];
