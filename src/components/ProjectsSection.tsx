@@ -223,7 +223,7 @@ function PrismDiagram() {
       />
       <div className="relative z-10 flex items-center justify-between text-xs text-[#4D5566]">
         <span className="font-semibold text-[#0E1118]">Smart Auto-Router</span>
-        <span className="font-mono font-medium text-[#6D28D9]">Multi-Agent PWA</span>
+        <span className="font-mono font-medium text-[#6D28D9]">RLS Sync · PWA &amp; Mobile</span>
       </div>
       <div className="relative z-10 mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {[
@@ -255,8 +255,8 @@ function PrismDiagram() {
         <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5E7F0]">
           <div className="h-full w-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#06B6D4]" />
         </div>
-        <div className="mt-2 flex items-center justify-between font-mono text-[10px] font-medium text-[#4D5566]">
-          <span>HEIC · PDF · DOCX · XLSX · ZIP</span>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-medium text-[#4D5566]">
+          <span>Camera · Audio · Media · Docs · Data</span>
           <span className="text-[#0E7490]">Web · Android · iOS</span>
         </div>
       </div>

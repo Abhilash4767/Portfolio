@@ -60,7 +60,7 @@ export const PROFILE = {
   availability: 'Open to internships and collaborations in AI, security, and interface design.',
   aboutParagraphs: [
     'I am a fourth-year B.E. student in Computer Science & Design at BGS College of Engineering and Technology (VTU). I focus on the seam where a machine learning model meets a human operator—building interfaces where people can understand, question, and trust what the software produces.',
-    'I write in Python, TypeScript, C/C++, and Java, build responsive web apps and APIs with Next.js, React, Vite, and FastAPI, and prototype layouts in Figma. My latest live release, Prism (ask-prism-ai.vercel.app), brings multi-agent AI routing, cited web research, autonomous photo editing, and in-browser Python together in an installable PWA. Beyond coursework, I hold certifications spanning artificial intelligence, cyber security, and enterprise networking.',
+    'I write in Python, TypeScript, C/C++, and Java, build responsive web apps and APIs with Next.js, React, Vite, FastAPI, and Supabase, and prototype layouts in Figma. My latest live release, Prism (ask-prism-ai.vercel.app), combines auto-routed multi-agent AI, 7-source cited research, autonomous photo editing, in-browser Python, and cloud-synced auth across web, Android, and iOS. Beyond coursework, I hold certifications spanning artificial intelligence, cyber security, and enterprise networking.',
   ],
 };
 
@@ -180,21 +180,22 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live',
     year: '2026',
     summary:
-      'An installable multi-agent AI app that automatically routes any prompt to the right specialist—coding with live previews, 7-source cited web research, autonomous photo editing, and in-browser Python data analysis—at zero database cost.',
+      'A cross-platform multi-agent AI workspace that automatically routes prompts to the right specialist—coding with live previews, 7-source cited web research, autonomous photo editing, task planning, and in-browser Python analysis—with Supabase Auth, RLS cloud sync, and multimodal media/voice input.',
     problem:
-      'Most AI apps lock everyday users behind paid subscriptions, manual mode switching, or complex tool setup. Prism unifies chat, research, code, photo editing, and data analysis behind one auto-routing interface that works free on web, Android, iOS, and desktop.',
+      'Most AI apps lock everyday users behind paid subscriptions, manual mode switching, or fragmented tools across devices. Prism unifies chat, research, code, photo editing, planning, and data analysis in one auto-routing app that runs across web, Android, iOS, and desktop.',
     architecture: [
       'Smart Auto-Router & Multi-Tier LLM Fallback',
-      'Autonomous Photo Editor (Vision Plan + WASM BG Removal)',
-      '7-Source Web Research & Jina Markdown Extraction',
-      'Client-Side Sandpack, Pyodide WASM & IndexedDB PWA',
+      'Supabase Auth (Google/OTP), JWT Verification & RLS Sync',
+      '7-Source Web Research & Autonomous WASM Photo Editor',
+      'Multimodal Picker, Whisper Voice, Sandpack & Pyodide WASM',
     ],
     highlights: [
-      'Automatically detects task intent across 6 specialists (Code, Research, Planner, Create, Photo, Data) plus user-built Custom Assistants.',
-      'Converts HEIC, PDF, DOCX, Excel/CSV, ZIP, video keyframes, and audio (Whisper) directly in the browser with one-click format exports.',
-      'Ships as a standalone installable PWA with local IndexedDB privacy, SEO sitemap/JSON-LD, and automatic Vercel deployment.',
+      'Auto-routes prompts across 5 specialists (Code, Research, Planner, Photo, Data) plus user-built Custom Assistants, with concise direct answers and auto-collapsing sources.',
+      'Enforces mandatory Supabase Auth with server-side JWT verification and Postgres RLS cloud sync for projects, chats, and live previews alongside local IndexedDB caching.',
+      'Adds a unified Camera, Photos, Videos, Documents, Data & Audio picker with live camera capture, MediaRecorder + Groq Whisper dictation, and in-browser HEIC/PDF/DOCX/XLSX/ZIP conversion.',
+      'Ships as an installable PWA and native Capacitor Android & iOS projects with a GitHub Actions Android APK build workflow.',
     ],
-    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Dexie.js', 'Sandpack', 'Pyodide WASM', 'PWA'],
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Dexie.js', 'Sandpack', 'Pyodide WASM', 'Capacitor', 'PWA'],
     liveUrl: 'https://ask-prism-ai.vercel.app',
   },
 ];
@@ -216,7 +217,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'web',
     label: 'Web Engineering',
     description: 'Modern frontend interfaces and Python API backends.',
-    items: ['Next.js', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'FastAPI'],
+    items: ['Next.js', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'FastAPI', 'Supabase'],
   },
   {
     id: 'tools',
