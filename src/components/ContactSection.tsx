@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import {
   buildMailtoHref,
@@ -8,6 +8,8 @@ import {
   type ContactFormValues,
 } from '../utils/portfolio';
 
+type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
+
 export function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [values, setValues] = useState<ContactFormValues>({
@@ -15,8 +17,11 @@ export function ContactSection() {
     email: '',
     message: '',
   });
+  const [honey, setHoney] = useState('');
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [draftHref, setDraftHref] = useState<string | null>(null);
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [fallbackHref, setFallbackHref] = useState<string | null>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -28,16 +33,79 @@ export function ContactSection() {
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === 'sending') return;
+
     const nextErrors = validateContactForm(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      setDraftHref(null);
+      setStatus('idle');
+      setStatusMessage(null);
+      setFallbackHref(null);
       return;
     }
-    const href = buildMailtoHref(PROFILE.email, values);
-    setDraftHref(href);
+
+    if (honey.trim()) {
+      return;
+    }
+
+    const mailtoFallback = buildMailtoHref(PROFILE.email, values);
+    setStatus('sending');
+    setStatusMessage(null);
+    setFallbackHref(null);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+          _subject: `Portfolio inquiry from ${values.name.trim()}`,
+          _replyto: values.email.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+
+      const isSuccess =
+        response.ok && (data?.success === true || data?.success === 'true');
+
+      if (isSuccess) {
+        setStatus('sent');
+        setStatusMessage(`Message sent directly to ${PROFILE.email}. I’ll reply soon.`);
+        setValues({ name: '', email: '', message: '' });
+        return;
+      }
+
+      const rawMessage = data?.message ?? '';
+      if (/activat/i.test(rawMessage)) {
+        setStatus('error');
+        setStatusMessage(
+          `One-time setup needed: please click the activation link FormSubmit sent to ${PROFILE.email}, then try again.`,
+        );
+        setFallbackHref(mailtoFallback);
+        return;
+      }
+
+      throw new Error(rawMessage || 'Failed to send message.');
+    } catch {
+      setStatus('error');
+      setStatusMessage(
+        'Could not send automatically right now. You can send it directly from your email app instead.',
+      );
+      setFallbackHref(mailtoFallback);
+    }
   };
 
   const updateField = (field: keyof ContactFormValues, value: string) => {
@@ -45,8 +113,10 @@ export function ContactSection() {
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
-    if (draftHref) {
-      setDraftHref(null);
+    if (status !== 'idle') {
+      setStatus('idle');
+      setStatusMessage(null);
+      setFallbackHref(null);
     }
   };
 
@@ -157,11 +227,22 @@ export function ContactSection() {
               className="rounded-2xl border border-black/10 bg-[#F7F8FC] p-6 shadow-[0_20px_50px_-30px_rgba(200,16,46,0.2)] md:p-8"
             >
               <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#0E1118]">
-                Prepare a message
+                Send a message
               </h3>
               <p className="mt-1.5 text-sm text-[#4D5566]">
-                Drafts a pre-filled email addressed directly to Abhilash.
+                Messages are sent directly to {PROFILE.email}.
               </p>
+
+              <input
+                type="text"
+                name="_honey"
+                value={honey}
+                onChange={(event) => setHoney(event.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
 
               <div className="mt-6 space-y-4">
                 <div>
@@ -237,26 +318,51 @@ export function ContactSection() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="radeon-btn inline-flex min-h-[44px] items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-all"
+                  disabled={status === 'sending'}
+                  className="radeon-btn inline-flex min-h-[44px] items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-all disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Prepare email draft</span>
+                  {status === 'sending' ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Send</span>
+                    </>
+                  )}
                 </button>
               </div>
 
-              {draftHref && (
+              {status === 'sent' && statusMessage && (
                 <div
                   role="status"
+                  className="mt-5 flex items-start gap-2.5 rounded-lg border border-[#0E7490]/25 bg-[#ECFEFF] p-4 text-sm text-[#0E1118]"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#0E7490]"
+                    aria-hidden="true"
+                  />
+                  <p className="font-medium">{statusMessage}</p>
+                </div>
+              )}
+
+              {status === 'error' && statusMessage && (
+                <div
+                  role="alert"
                   className="mt-5 rounded-lg border border-[#C8102E]/25 bg-[#FFF1F3] p-4 text-sm text-[#0E1118]"
                 >
-                  <p className="font-semibold">Your email draft is ready.</p>
-                  <a
-                    href={draftHref}
-                    className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#C8102E] underline underline-offset-4 hover:text-[#EA580C]"
-                  >
-                    <span>Open in your email app</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  <p className="font-medium">{statusMessage}</p>
+                  {fallbackHref && (
+                    <a
+                      href={fallbackHref}
+                      className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#C8102E] underline underline-offset-4 hover:text-[#EA580C]"
+                    >
+                      <span>Open in your email app</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               )}
             </form>
