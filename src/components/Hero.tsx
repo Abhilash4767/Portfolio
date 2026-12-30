@@ -54,9 +54,9 @@ export function Hero() {
               </p>
 
               <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.68] text-[#454E5F] md:text-[17px]">
-                From explainable deepfake audio detection to dual-hand gesture control, I engineer
-                full-stack machine learning applications designed to be inspected, understood, and
-                trusted in real use.
+                From explainable deepfake audio detection and dual-hand gesture control to Prism—an
+                auto-routing multi-agent AI app—I engineer full-stack machine learning products
+                designed to be inspected, understood, and trusted in real use.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -131,9 +131,9 @@ export function Hero() {
             </span>
           </p>
           <p className="mt-3 text-[15px] leading-[1.65] text-[#454E5F]">
-            From explainable deepfake audio detection to dual-hand gesture control, I engineer
-            full-stack machine learning applications designed to be inspected, understood, and
-            trusted in real use.
+            From explainable deepfake audio detection and dual-hand gesture control to Prism—an
+            auto-routing multi-agent AI app—I engineer full-stack machine learning products
+            designed to be inspected, understood, and trusted in real use.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a

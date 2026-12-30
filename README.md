@@ -15,6 +15,7 @@ Personal portfolio of **Abhilash P A**, a Computer Science & Design student at B
 | **VeriVox: Deepfake Audio Detection** | AI & Security | React, Vite, FastAPI, PyTorch, Wav2Vec2, Librosa, SHAP | [Live Demo](https://abhilash4767-verivox-project.abhilash4767.workers.dev/) · [Source](https://github.com/Abhilash4767/verivox-project) |
 | **Virtual Mouse with Dual Hand Gesture Control** | Computer Vision | Python, OpenCV, MediaPipe | [Source](https://github.com/Abhilash4767/virtual-mouse) |
 | **CampusHire: Campus Placement Portal** | Full-Stack Web | React, Vite, Tailwind CSS, Chart.js, FastAPI, Cloudflare Workers, D1 SQLite | [Live Demo](https://campus-hire.abhilash4767.workers.dev) · [Source](https://github.com/Abhilash4767/campus-hire) |
+| **Prism — Multi-Agent AI** | Full-Stack Web | Next.js 15, React 19, TypeScript, Tailwind CSS, Dexie.js, Sandpack, Pyodide WASM, PWA | [Live Demo](https://ask-prism-ai.vercel.app) |
 
 ## Key Features
 

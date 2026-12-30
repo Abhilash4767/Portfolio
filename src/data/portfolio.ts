@@ -60,7 +60,7 @@ export const PROFILE = {
   availability: 'Open to internships and collaborations in AI, security, and interface design.',
   aboutParagraphs: [
     'I am a fourth-year B.E. student in Computer Science & Design at BGS College of Engineering and Technology (VTU). I focus on the seam where a machine learning model meets a human operator—building interfaces where people can understand, question, and trust what the software produces.',
-    'I write in Python, C/C++, and Java, build responsive web frontends and APIs with React, Vite, and FastAPI, and prototype layouts in Figma. Beyond coursework, I have earned certifications spanning artificial intelligence, cyber security, and enterprise networking.',
+    'I write in Python, TypeScript, C/C++, and Java, build responsive web apps and APIs with Next.js, React, Vite, and FastAPI, and prototype layouts in Figma. My latest live release, Prism (ask-prism-ai.vercel.app), brings multi-agent AI routing, cited web research, autonomous photo editing, and in-browser Python together in an installable PWA. Beyond coursework, I hold certifications spanning artificial intelligence, cyber security, and enterprise networking.',
   ],
 };
 
@@ -216,7 +216,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'web',
     label: 'Web Engineering',
     description: 'Modern frontend interfaces and Python API backends.',
-    items: ['React', 'Vite', 'FastAPI'],
+    items: ['Next.js', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'FastAPI'],
   },
   {
     id: 'tools',
