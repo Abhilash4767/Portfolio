@@ -10,6 +10,8 @@ import {
 
 type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
 
+const WEB3FORMS_ACCESS_KEY = 'd5825697-83f5-4ed1-a5ab-a43847437906';
+
 export function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [values, setValues] = useState<ContactFormValues>({
@@ -17,7 +19,7 @@ export function ContactSection() {
     email: '',
     message: '',
   });
-  const [honey, setHoney] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -46,7 +48,7 @@ export function ContactSection() {
       return;
     }
 
-    if (honey.trim()) {
+    if (botcheck) {
       return;
     }
 
@@ -56,49 +58,37 @@ export function ContactSection() {
     setFallbackHref(null);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Portfolio inquiry from ${values.name.trim()}`,
+          from_name: values.name.trim(),
           name: values.name.trim(),
           email: values.email.trim(),
+          replyto: values.email.trim(),
           message: values.message.trim(),
-          _subject: `Portfolio inquiry from ${values.name.trim()}`,
-          _replyto: values.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
+          botcheck: '',
         }),
       });
 
       const data = (await response.json().catch(() => null)) as {
-        success?: boolean | string;
+        success?: boolean;
         message?: string;
       } | null;
 
-      const isSuccess =
-        response.ok && (data?.success === true || data?.success === 'true');
-
-      if (isSuccess) {
+      if (response.ok && data?.success === true) {
         setStatus('sent');
         setStatusMessage(`Message sent directly to ${PROFILE.email}. I’ll reply soon.`);
         setValues({ name: '', email: '', message: '' });
         return;
       }
 
-      const rawMessage = data?.message ?? '';
-      if (/activat/i.test(rawMessage)) {
-        setStatus('error');
-        setStatusMessage(
-          `One-time setup needed: please click the activation link FormSubmit sent to ${PROFILE.email}, then try again.`,
-        );
-        setFallbackHref(mailtoFallback);
-        return;
-      }
-
-      throw new Error(rawMessage || 'Failed to send message.');
+      throw new Error(data?.message || 'Failed to send message.');
     } catch {
       setStatus('error');
       setStatusMessage(
@@ -234,10 +224,10 @@ export function ContactSection() {
               </p>
 
               <input
-                type="text"
-                name="_honey"
-                value={honey}
-                onChange={(event) => setHoney(event.target.value)}
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(event) => setBotcheck(event.target.checked)}
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden="true"

@@ -22,7 +22,7 @@ Personal portfolio of **Abhilash P A**, a Computer Science & Design student at B
 - **Interactive Waveform Explorer** — Scrub and click acoustic segments to preview how segment-level SHAP attribution communicates synthetic audio cues.
 - **Filterable Projects & Case-Study Modals** — Filter work by domain (`AI & Security`, `Computer Vision`, `Full-Stack Web`) and inspect problem statements, architecture steps, and highlights.
 - **Skills & Certifications Directory** — Category-filtered overview across languages, AI/ML, web engineering, design tools, and certifications (IBM, Udemy, Infosys Springboard, CCNA).
-- **Direct Contact Form** — Validated inquiry form that sends messages directly to `abhilash4767@gmail.com` via FormSubmit (with a `mailto:` fallback), plus one-click email copying.
+- **Direct Contact Form** — Validated inquiry form that sends messages directly to `abhilash4767@gmail.com` via Web3Forms (with a `mailto:` fallback), plus one-click email copying.
 - **SEO & Performance Ready** — Configured with canonical URL, `robots.txt`, `sitemap.xml`, Open Graph / Twitter Card image (`og-image.jpg`), web app manifest, brand icons, JSON-LD structured data (`WebSite`, `Person`, `ProfilePage`), optimized WebP hero portrait, and Cloudflare Pages security/caching headers (`_headers`).
 
 ## Tech Stack
