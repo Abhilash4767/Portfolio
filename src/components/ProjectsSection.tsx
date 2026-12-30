@@ -210,6 +210,60 @@ function CampusHireDiagram() {
   );
 }
 
+function PrismDiagram() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-black/10 bg-[#F7F8FC] p-5 md:p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.22),transparent_70%)] blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.18),transparent_70%)] blur-2xl"
+      />
+      <div className="relative z-10 flex items-center justify-between text-xs text-[#4D5566]">
+        <span className="font-semibold text-[#0E1118]">Smart Auto-Router</span>
+        <span className="font-mono font-medium text-[#6D28D9]">Multi-Agent PWA</span>
+      </div>
+      <div className="relative z-10 mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {[
+          { step: '01', name: 'Code Builder', sub: 'Live preview & ZIP', accent: 'text-[#4F46E5]' },
+          { step: '02', name: 'Web Research', sub: '7 cited live sources', accent: 'text-[#0E7490]' },
+          { step: '03', name: 'Auto Photo Edit', sub: 'Vision + WASM cutout', accent: 'text-[#7C3AED]' },
+          { step: '04', name: 'Data Analyst', sub: 'In-browser Python', accent: 'text-[#047857]' },
+        ].map((node, index) => (
+          <div
+            key={node.step}
+            className={[
+              'rounded-lg border p-3.5 transition-colors',
+              index === 0
+                ? 'border-[#6366F1]/40 bg-[#EEF2FF] shadow-[0_8px_22px_-12px_rgba(99,102,241,0.4)]'
+                : 'border-black/10 bg-white',
+            ].join(' ')}
+          >
+            <div className={`font-mono text-[11px] font-medium tabular-nums ${node.accent}`}>
+              {node.step}
+            </div>
+            <div className="mt-1.5 font-display text-sm font-bold text-[#0E1118]">
+              {node.name}
+            </div>
+            <div className="mt-0.5 text-xs text-[#4D5566]">{node.sub}</div>
+          </div>
+        ))}
+      </div>
+      <div className="relative z-10 mt-5">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5E7F0]">
+          <div className="h-full w-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#06B6D4]" />
+        </div>
+        <div className="mt-2 flex items-center justify-between font-mono text-[10px] font-medium text-[#4D5566]">
+          <span>HEIC · PDF · DOCX · XLSX · ZIP</span>
+          <span className="text-[#0E7490]">Web · Android · iOS</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -279,7 +333,9 @@ export function ProjectsSection() {
                         ? 'font-semibold text-[#C8102E]'
                         : project.id === 'campushire'
                           ? 'font-semibold text-[#0E7C7B]'
-                          : 'font-semibold text-[#0E7490]'
+                          : project.id === 'prism'
+                            ? 'font-semibold text-[#6D28D9]'
+                            : 'font-semibold text-[#0E7490]'
                     }
                   >
                     {project.categoryLabel}
@@ -318,15 +374,17 @@ export function ProjectsSection() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
 
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#0E1118] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#C8102E] hover:decoration-[#C8102E] whitespace-nowrap shrink-0"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#0E1118] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#C8102E] hover:decoration-[#C8102E] whitespace-nowrap shrink-0"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
 
                   {project.liveUrl && (
                     <a
@@ -347,6 +405,8 @@ export function ProjectsSection() {
                   <VeriVoxDiagram />
                 ) : project.id === 'virtual-mouse' ? (
                   <GestureLandmarkDiagram />
+                ) : project.id === 'prism' ? (
+                  <PrismDiagram />
                 ) : (
                   <CampusHireDiagram />
                 )}

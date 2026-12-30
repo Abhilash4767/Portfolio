@@ -132,22 +132,24 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-black/10 pt-4">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="radeon-btn inline-flex min-h-[42px] items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-white transition-all"
-          >
-            <span>View GitHub repository</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="radeon-btn inline-flex min-h-[42px] items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-white transition-all"
+            >
+              <span>View GitHub repository</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
 
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#0E7490]/40 bg-[#0E7490]/[0.06] px-5 py-2.5 text-sm font-semibold text-[#0E7490] transition-colors hover:bg-[#0E7490]/12"
+              className={project.githubUrl ? 'inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#0E7490]/40 bg-[#0E7490]/[0.06] px-5 py-2.5 text-sm font-semibold text-[#0E7490] transition-colors hover:bg-[#0E7490]/12' : 'radeon-btn inline-flex min-h-[42px] items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-white transition-all'}
             >
               <span>Visit live website</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

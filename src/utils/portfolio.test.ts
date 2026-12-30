@@ -36,7 +36,7 @@ test('getSegmentInsight distinguishes baseline speech from flagged manipulation 
 });
 
 test('filterProjects narrows results cleanly by domain category', () => {
-  assert.equal(filterProjects(PROJECTS, 'all').length, 3);
+  assert.equal(filterProjects(PROJECTS, 'all').length, 4);
   const aiOnly = filterProjects(PROJECTS, 'ai-security');
   assert.equal(aiOnly.length, 1);
   assert.equal(aiOnly[0].id, 'verivox');
@@ -44,8 +44,8 @@ test('filterProjects narrows results cleanly by domain category', () => {
   assert.equal(cvOnly.length, 1);
   assert.equal(cvOnly[0].id, 'virtual-mouse');
   const fullStackOnly = filterProjects(PROJECTS, 'full-stack');
-  assert.equal(fullStackOnly.length, 1);
-  assert.equal(fullStackOnly[0].id, 'campushire');
+  assert.equal(fullStackOnly.length, 2);
+  assert.deepEqual(fullStackOnly.map((p) => p.id), ['campushire', 'prism']);
 });
 
 test('filterSkills narrows skill groups by category', () => {

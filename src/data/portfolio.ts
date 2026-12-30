@@ -14,7 +14,7 @@ export interface ProjectItem {
   architecture: string[];
   highlights: string[];
   tech: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
 }
 
@@ -66,9 +66,9 @@ export const PROFILE = {
 
 export const HERO_METRICS: HeroMetric[] = [
   {
-    value: '03',
+    value: '04',
     label: 'Featured Projects',
-    detail: 'VeriVox, Mouse & CampusHire',
+    detail: 'VeriVox, Mouse, CampusHire & Prism',
   },
   {
     value: '05',
@@ -169,6 +169,33 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React', 'Vite', 'Tailwind CSS', 'Chart.js', 'FastAPI', 'Cloudflare Workers', 'D1 SQLite'],
     githubUrl: 'https://github.com/Abhilash4767/campus-hire',
     liveUrl: 'https://campus-hire.abhilash4767.workers.dev',
+  },
+  {
+    id: 'prism',
+    index: '04',
+    title: 'Prism — Multi-Agent AI',
+    shortTitle: 'Prism',
+    category: 'full-stack',
+    categoryLabel: 'Full-Stack Web',
+    status: 'Live',
+    year: '2026',
+    summary:
+      'An installable multi-agent AI app that automatically routes any prompt to the right specialist—coding with live previews, 7-source cited web research, autonomous photo editing, and in-browser Python data analysis—at zero database cost.',
+    problem:
+      'Most AI apps lock everyday users behind paid subscriptions, manual mode switching, or complex tool setup. Prism unifies chat, research, code, photo editing, and data analysis behind one auto-routing interface that works free on web, Android, iOS, and desktop.',
+    architecture: [
+      'Smart Auto-Router & Multi-Tier LLM Fallback',
+      'Autonomous Photo Editor (Vision Plan + WASM BG Removal)',
+      '7-Source Web Research & Jina Markdown Extraction',
+      'Client-Side Sandpack, Pyodide WASM & IndexedDB PWA',
+    ],
+    highlights: [
+      'Automatically detects task intent across 6 specialists (Code, Research, Planner, Create, Photo, Data) plus user-built Custom Assistants.',
+      'Converts HEIC, PDF, DOCX, Excel/CSV, ZIP, video keyframes, and audio (Whisper) directly in the browser with one-click format exports.',
+      'Ships as a standalone installable PWA with local IndexedDB privacy, SEO sitemap/JSON-LD, and automatic Vercel deployment.',
+    ],
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Dexie.js', 'Sandpack', 'Pyodide WASM', 'PWA'],
+    liveUrl: 'https://ask-prism-ai.vercel.app',
   },
 ];
 
